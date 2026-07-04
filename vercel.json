@@ -1,0 +1,12 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "https://mern-chat-be-eve4.onrender.com/api/$1"
+    },
+    {
+      "source": "/socket.io/(.*)",
+      "destination": "https://mern-chat-be-eve4.onrender.com/socket.io/$1"
+    }
+  ]
+}

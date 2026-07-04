@@ -3,9 +3,11 @@ import type { ClientToServerEvents, ServerToClientEvents } from '../types';
 
 let socket: Socket<ServerToClientEvents, ClientToServerEvents> | null = null;
 
+const socketBaseUrl = (import.meta.env.VITE_API_URL ?? '').replace(/\/$/, '');
+
 export function getSocket(token: string): Socket<ServerToClientEvents, ClientToServerEvents> {
   if (socket) return socket;
-  socket = io('/', {
+  socket = io(socketBaseUrl || '/', {
     auth: { token },
     withCredentials: true,
   });
