@@ -6,8 +6,8 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   server: {
     proxy: {
-      '/api': 'http://localhost:5000',
-      '/socket.io': { target: 'http://localhost:5000', ws: true },
+      '/api': 'https://mern-chat-be-eve4.onrender.com',
+      '/socket.io': { target: 'https://mern-chat-be-eve4.onrender.com', ws: true },
     },
   },
 });
